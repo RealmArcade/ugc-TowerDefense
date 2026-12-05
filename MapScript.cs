@@ -19,6 +19,7 @@ public class CustomMap : IWasmModule
     private sealed record MiniBossInfo(string BannerKey, Vector3 Color);
 
     private const int TotalWaves = 15;
+    private const string LeaderboardBoardId = "tower_survivors";
     private const float BasePassiveGoldPerSecond = 8.0f;
     private const float InitialGold = 300.0f;
     private const float SpawnHeight = 3.0f;
@@ -290,7 +291,7 @@ public class CustomMap : IWasmModule
         _api.OnPlayerChatMessage += OnPlayerChatMessage;
         _api.OnSpellCast += OnSpellCast;
 
-        _api.SetLeaderboardVisible("TOWER SURVIVORS", true);
+        _api.SetLeaderboardBoard(LeaderboardBoardId, "TOWER SURVIVORS", true);
         UpdateLeaderboardDisplay();
 
         int firstPlayer = activePlayerIndices[0];
@@ -1848,20 +1849,23 @@ public class CustomMap : IWasmModule
 
     private void UpdateLeaderboardDisplay()
     {
+        // A row can only be appended, so the board is rebuilt from the live state every time it is published.
+        _api.ClearLeaderboardBoard(LeaderboardBoardId);
+
         if (_players.Count <= 1)
         {
             var p0 = _players.Values.FirstOrDefault();
             if (p0 == null) return;
 
-            _api.SetLeaderboardValue(_api.Translate("LB_WAVE", p0.PlayerIndex), $"{_globalCurrentWave} / {TotalWaves}");
-            _api.SetLeaderboardValue(_api.Translate("LB_GOLD", p0.PlayerIndex), $"{(int)_api.GetPlayer(p0.PlayerIndex).Gold} (+{(int)p0.CurrentIncomePerSecond}/s)");
-            _api.SetLeaderboardValue(_api.Translate("LB_SHOP", p0.PlayerIndex), $"{p0.ShopRotationTimer:F0}s / 40s | Perks: {p0.PerksPicked}");
-            _api.SetLeaderboardValue(_api.Translate("LB_KILLS", p0.PlayerIndex), $"{p0.TotalKills}");
-            _api.SetLeaderboardValue(_api.Translate("LB_ENEMIES", p0.PlayerIndex), $"{Math.Max(0, p0.AliveInWave)}");
+            Row(_api.Translate("LB_WAVE", p0.PlayerIndex), $"{_globalCurrentWave} / {TotalWaves}");
+            Row(_api.Translate("LB_GOLD", p0.PlayerIndex), $"{(int)_api.GetPlayer(p0.PlayerIndex).Gold} (+{(int)p0.CurrentIncomePerSecond}/s)");
+            Row(_api.Translate("LB_SHOP", p0.PlayerIndex), $"{p0.ShopRotationTimer:F0}s / 40s | Perks: {p0.PerksPicked}");
+            Row(_api.Translate("LB_KILLS", p0.PlayerIndex), $"{p0.TotalKills}");
+            Row(_api.Translate("LB_ENEMIES", p0.PlayerIndex), $"{Math.Max(0, p0.AliveInWave)}");
         }
         else
         {
-            _api.SetLeaderboardValue(_api.Translate("LB_WAVE", 0), $"{_globalCurrentWave} / {TotalWaves}");
+            Row(_api.Translate("LB_WAVE", 0), $"{_globalCurrentWave} / {TotalWaves}");
             foreach (var p in _players.Values.OrderBy(x => x.PlayerIndex))
             {
                 string playerName = _api.GetPlayerName(p.PlayerIndex);
@@ -1871,9 +1875,12 @@ public class CustomMap : IWasmModule
                     : (p.RemainingToSpawn == 0 && p.AliveInWave == 0
                         ? "CLEAR"
                         : $"{p.AliveInWave} left");
-                _api.SetLeaderboardValue($"{prefix} {_api.Translate("LB_GOLD", p.PlayerIndex)}", $"{(int)_api.GetPlayer(p.PlayerIndex).Gold} (+{(int)p.CurrentIncomePerSecond}/s)");
-                _api.SetLeaderboardValue($"{prefix} {_api.Translate("LB_STATUS", p.PlayerIndex)}", $"{status} | Kills: {p.TotalKills}");
+                Row($"{prefix} {_api.Translate("LB_GOLD", p.PlayerIndex)}", $"{(int)_api.GetPlayer(p.PlayerIndex).Gold} (+{(int)p.CurrentIncomePerSecond}/s)");
+                Row($"{prefix} {_api.Translate("LB_STATUS", p.PlayerIndex)}", $"{status} | Kills: {p.TotalKills}");
             }
         }
     }
+
+    private void Row(string label, string value) =>
+        _api.AddLeaderboardBoardRow(LeaderboardBoardId, -1, string.Empty, label, value);
 }
