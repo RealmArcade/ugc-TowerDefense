@@ -1,4 +1,4 @@
-﻿namespace Realm.Maps;
+namespace Realm.Maps;
 
 using System;
 using System.Collections.Generic;
@@ -1807,11 +1807,11 @@ public class CustomMap : IWasmModule
         }
     }
 
-    private void OnSpellCast(UnitId caster, string abilityId, Vector3 targetPosition)
+    private void OnSpellCast(UnitId caster, string abilityId, Vector3 targetPosition, UnitId target)
     {
         if (_gameOver) return;
 
-        var pState = ResolvePlayer(caster, selected: UnitId.Invalid, abilityId: abilityId, targetPosition: targetPosition);
+        var pState = ResolvePlayer(caster, selected: target, abilityId: abilityId, targetPosition: targetPosition);
         if (pState == null || pState.IsDefeated) return;
 
         switch (abilityId)
