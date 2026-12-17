@@ -5,3 +5,4 @@ obj/
 .vs/
 *.rmap
 *.jit.elf
+__pycache__/
