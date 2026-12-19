@@ -330,7 +330,7 @@ public class CustomMap : IWasmModule
             }
             catch (Exception ex)
             {
-                _api.BroadcastMessage($"[GUEST ERROR HeroTick] {ex.GetType().Name}: {ex.Message}");
+                Console.WriteLine($"[GUEST ERROR HeroTick] {ex.GetType().Name}: {ex.Message}");
             }
 
             try
@@ -339,7 +339,7 @@ public class CustomMap : IWasmModule
             }
             catch (Exception ex)
             {
-                _api.BroadcastMessage($"[GUEST ERROR Income] {ex.GetType().Name}: {ex.Message}");
+                Console.WriteLine($"[GUEST ERROR Income] {ex.GetType().Name}: {ex.Message}");
             }
 
             try
@@ -348,7 +348,7 @@ public class CustomMap : IWasmModule
             }
             catch (Exception ex)
             {
-                _api.BroadcastMessage($"[GUEST ERROR Boss] {ex.GetType().Name}: {ex.Message}");
+                Console.WriteLine($"[GUEST ERROR Boss] {ex.GetType().Name}: {ex.Message}");
             }
         }
 
@@ -369,7 +369,7 @@ public class CustomMap : IWasmModule
         }
         catch (Exception ex)
         {
-            _api.BroadcastMessage($"[GUEST ERROR EconomyUI] {ex.GetType().Name}: {ex.Message}");
+            Console.WriteLine($"[GUEST ERROR EconomyUI] {ex.GetType().Name}: {ex.Message}");
         }
 
         _watchdogScanTimer -= delta;
@@ -382,7 +382,7 @@ public class CustomMap : IWasmModule
             }
             catch (Exception ex)
             {
-                _api.BroadcastMessage($"[GUEST ERROR Watchdog] {ex.GetType().Name}: {ex.Message}");
+                Console.WriteLine($"[GUEST ERROR Watchdog] {ex.GetType().Name}: {ex.Message}");
             }
         }
     }

@@ -32,8 +32,6 @@
     "HowToPlayObjective": "Protege a tu Héroe Central, construye una sinergia letal de habilidades cada 20s y derrota al Dragón Titán en la oleada final.",
     "Version": null,
     "Changelog": null,
-    "PlayerSlots": null,
-    "Teams": null,
     "Tags": null,
     "MapType": null,
     "TestAiPlayerCount": 7,
@@ -6131,5 +6129,10 @@
       "Attribution_ImportedFromMap": null
     }
   },
-  "gdshader": {}
+  "gdshader": {},
+  "Contributors": [
+    "speige"
+  ],
+  "Attributions": [],
+  "EngineVersion": "0.0.1_Alpha"
 }
