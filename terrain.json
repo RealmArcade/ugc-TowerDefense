@@ -2303,5 +2303,38 @@
       "MaxZ": 40
     }
   ],
-  "SpawnAnchors": []
+  "SpawnAnchors": [
+    {
+      "Player": 1,
+      "CoordinateName": "IslandNW"
+    },
+    {
+      "Player": 2,
+      "CoordinateName": "IslandN"
+    },
+    {
+      "Player": 3,
+      "CoordinateName": "IslandNE"
+    },
+    {
+      "Player": 4,
+      "CoordinateName": "IslandE"
+    },
+    {
+      "Player": 5,
+      "CoordinateName": "IslandSE"
+    },
+    {
+      "Player": 6,
+      "CoordinateName": "IslandS"
+    },
+    {
+      "Player": 7,
+      "CoordinateName": "IslandSW"
+    },
+    {
+      "Player": 8,
+      "CoordinateName": "IslandW"
+    }
+  ]
 }
